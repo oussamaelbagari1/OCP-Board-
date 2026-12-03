@@ -1,165 +1,260 @@
+<div align="center">
+
 # 📊 OCP Dashboard Builder
 
-> Application web de **tableau de bord personnalisable** pour le suivi des indicateurs de maintenance industrielle, réalisée dans le cadre d'un stage d'initiation chez **OCP Maintenance Solutions**.
+### Dashboard intelligent et personnalisable pour la maintenance industrielle
 
-![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat&logo=php&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat&logo=mysql&logoColor=white)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=flat&logo=bootstrap&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
-![Chart.js](https://img.shields.io/badge/Chart.js-FF6384?style=flat&logo=chartdotjs&logoColor=white)
-![GridStack.js](https://img.shields.io/badge/GridStack.js-2C3E50?style=flat)
+*Glissez, déposez, redimensionnez : construisez votre propre tableau de bord en quelques secondes.*
 
----
+<br>
 
-## 📌 Présentation
+![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)
+![Chart.js](https://img.shields.io/badge/Chart.js-FF6384?style=for-the-badge&logo=chartdotjs&logoColor=white)
+![GridStack](https://img.shields.io/badge/GridStack.js-1F2937?style=for-the-badge&logo=databricks&logoColor=white)
+![XAMPP](https://img.shields.io/badge/XAMPP-FB7A24?style=for-the-badge&logo=xampp&logoColor=white)
 
-Les équipes d'OCP Maintenance Solutions avaient du mal à consulter leurs indicateurs (interventions, équipements, disponibilité, coûts) au même endroit et à les organiser selon leurs priorités.
+<br>
 
-**Dashboard Builder** répond à ce besoin : chaque utilisateur se connecte à son espace, construit ses propres tableaux de bord en **glissant-déposant des widgets** (graphiques et tableaux), les redimensionne, les modifie, puis **sauvegarde sa disposition** pour la retrouver à chaque connexion.
+![Status](https://img.shields.io/badge/statut-terminé-00A86B?style=flat-square)
+![Stage](https://img.shields.io/badge/stage-OCP%20Maintenance%20Solutions-0B6E4F?style=flat-square)
+![Année](https://img.shields.io/badge/année-2026%2F2027-blue?style=flat-square)
 
----
+<br>
+
+[✨ Fonctionnalités](#-fonctionnalités) •
+[🛠️ Technologies](#️-stack-technique) •
+[🗄️ Base de données](#️-base-de-données) •
+[🚀 Installation](#-installation) •
+[🖼️ Aperçu](#️-aperçu) •
+[👨‍💻 Auteur](#-auteur)
+
+</div>
+
+<br>
+
+<!-- Remplacez par une vraie capture de votre dashboard -->
+<!-- <p align="center"><img src="screenshots/dashboard.png" width="90%" alt="Aperçu du dashboard"></p> -->
+
+## 🎯 À propos du projet
+
+> [!NOTE]
+> Projet réalisé dans le cadre d'un **stage d'initiation d'un mois** au sein d'**OCP Maintenance Solutions**, filiale du Groupe OCP.
+
+Les équipes de maintenance avaient du mal à **centraliser leurs indicateurs** (interventions, équipements, disponibilité, coûts) et à les **organiser selon leurs priorités**.
+
+**OCP Dashboard Builder** règle ce problème : chaque utilisateur dispose de son propre espace où il **construit ses tableaux de bord** à l'aide de widgets qu'il glisse, déplace, redimensionne et modifie librement. Sa disposition est **sauvegardée** et l'attend à chaque connexion.
+
+<br>
 
 ## ✨ Fonctionnalités
 
-- 🔐 **Authentification** par e-mail et mot de passe, avec gestion de session et messages d'erreur clairs
-- 🗂️ **Gestion de plusieurs dashboards** : création, renommage, suppression et navigation depuis une barre latérale
-- 🖱️ **Ajout de widgets par Drag & Drop** depuis une palette :
-  - Graphique en barres
-  - Graphique en lignes
-  - Graphique circulaire
-  - Tableau de données
-- ↔️ **Déplacement et réorganisation** libres, sans chevauchement (gestion automatique des collisions)
-- 📐 **Redimensionnement en temps réel** des widgets depuis leurs bords
-- ✏️ **Modification des widgets** : titre, labels, séries de données, colonnes et lignes
-- 🗑️ **Suppression** de widgets et bouton **« Vider »** pour réinitialiser le dashboard
-- 📈 **Cartes statistiques** : Interventions, Équipements, Disponibilité, Coût de maintenance (icône, valeur, taux d'évolution)
-- 🔍 **Recherche** de widgets par titre ou par type
-- 💾 **Sauvegarde** de la disposition (position, taille, type, contenu) en base de données au format JSON, avec sauvegarde temporaire locale en cas de rechargement
-- 👤 **Page de profil** : consultation des informations (nom, e-mail, rôle, département) et mise à jour du numéro de téléphone
-- 🚪 **Déconnexion**
+<table>
+<tr>
+<td width="50%" valign="top">
 
----
+### 🖱️ Personnalisation
+- **Drag & Drop** de widgets depuis une palette
+- **Déplacement libre** sans chevauchement
+- **Redimensionnement** en temps réel
+- **Édition** du titre et des données
+- **Suppression** et bouton « Vider »
 
-## 🛠️ Technologies utilisées
+</td>
+<td width="50%" valign="top">
 
-| Technologie | Rôle |
-|---|---|
-| **PHP** | Logique côté serveur, authentification, sessions |
-| **MySQL** (via phpMyAdmin) | Base de données `ocp_dashboard` |
-| **Bootstrap** | Interface responsive (ordinateur, tablette, mobile) |
-| **GridStack.js** | Grille interactive : drag & drop, redimensionnement, collisions |
-| **Chart.js** | Graphiques interactifs (barres, lignes, circulaire) |
-| **JavaScript** | Interactions côté client, sauvegarde locale |
-| **XAMPP** | Environnement de développement local (Apache + MySQL) |
-| **VS Code** | Éditeur de code |
+### 📈 Visualisation
+- 📊 Graphique en **barres**
+- 📉 Graphique en **lignes**
+- 🥧 Graphique **circulaire**
+- 📋 **Tableau** de données
+- 🔢 **Cartes statistiques** avec taux d'évolution
 
----
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🗂️ Gestion
+- **Plusieurs dashboards** par utilisateur
+- Création, renommage, suppression
+- Navigation depuis la **barre latérale**
+- 🔍 **Recherche** de widgets par titre ou type
+
+</td>
+<td width="50%" valign="top">
+
+### 🔐 Compte & données
+- **Connexion** sécurisée par session
+- **Sauvegarde** de la disposition en JSON
+- Sauvegarde **locale** en cas de rechargement
+- **Profil** : infos et mise à jour du téléphone
+
+</td>
+</tr>
+</table>
+
+### 📌 Indicateurs suivis
+
+| 🔧 Interventions | ⚙️ Équipements | ✅ Disponibilité | 💰 Coût maintenance |
+|:---:|:---:|:---:|:---:|
+| **1 250** | **450** | **98 %** | **250 000 DH** |
+| `+12 %` ce mois | `+8 %` ce mois | `+2 %` ce mois | `-5 %` ce mois |
+
+<br>
+
+## 🛠️ Stack technique
+
+| | Technologie | Utilisation |
+|:---:|---|---|
+| 🐘 | **PHP** | Logique serveur, authentification, sessions |
+| 🐬 | **MySQL** | Base de données `ocp_dashboard` |
+| 🎨 | **Bootstrap** | Interface responsive (PC, tablette, mobile) |
+| 🧩 | **GridStack.js** | Grille interactive : drag & drop, redimensionnement, collisions |
+| 📊 | **Chart.js** | Graphiques interactifs sur `<canvas>` |
+| ⚡ | **JavaScript** | Interactions client et sauvegarde locale |
+| 🖥️ | **XAMPP** | Serveur local Apache + MySQL + phpMyAdmin |
+
+<br>
 
 ## 🗄️ Base de données
 
-Base MySQL **`ocp_dashboard`** (moteur InnoDB, interclassement `utf8mb4`) composée de deux tables :
+Base MySQL **`ocp_dashboard`** · moteur `InnoDB` · interclassement `utf8mb4`
 
-### Table `users`
+```mermaid
+erDiagram
+    USERS ||--o{ DASHBOARDS : possede
+    USERS {
+        int id PK
+        string name
+        string email
+        string password
+        enum role "admin / user"
+        string phone
+        string department
+        datetime created_at
+    }
+    DASHBOARDS {
+        int id PK
+        int user_id FK
+        string name
+        json widgets_json
+        datetime created_at
+        datetime updated_at
+    }
+```
 
-| Champ | Description |
-|---|---|
-| `id` | Identifiant unique |
-| `name` | Nom complet |
-| `email` | Adresse de connexion |
-| `password` | Mot de passe |
-| `role` | `admin` ou `user` |
-| `phone` | Numéro de téléphone |
-| `department` | Département |
-| `created_at` | Date de création du compte |
+> [!TIP]
+> Les widgets n'ont **pas de table dédiée** : leur type, titre, position `(x, y)`, taille et contenu sont **sérialisés en JSON** dans le champ `widgets_json` de leur dashboard.
 
-### Table `dashboards`
+<details>
+<summary><b>📄 Exemple de contenu <code>widgets_json</code></b></summary>
+<br>
 
-| Champ | Description |
-|---|---|
-| `id` | Identifiant unique |
-| `user_id` | Référence vers l'utilisateur propriétaire |
-| `name` | Nom du dashboard |
-| `widgets_json` | Configuration complète des widgets (position, taille, type, contenu) |
-| `created_at` | Date de création |
-| `updated_at` | Date de dernière modification |
+```json
+[
+  {
+    "type": "bar",
+    "title": "Interventions par mois",
+    "x": 0, "y": 0, "w": 6, "h": 4,
+    "labels": ["Jan", "Fév", "Mar"],
+    "data": [120, 95, 140]
+  },
+  {
+    "type": "table",
+    "title": "Équipements critiques",
+    "x": 6, "y": 0, "w": 6, "h": 4,
+    "columns": ["Équipement", "Statut"],
+    "rows": [["Pompe P-12", "OK"], ["Convoyeur C-3", "En panne"]]
+  }
+]
+```
 
-> Les widgets n'ont pas de table dédiée : ils sont sérialisés en JSON dans le champ `widgets_json` de leur dashboard. Un utilisateur possède 0 à N dashboards, et chaque dashboard contient 0 à N widgets.
+*Exemple illustratif : adaptez-le au format réel utilisé dans le code.*
 
----
+</details>
+
+<br>
 
 ## 🚀 Installation
 
-### Prérequis
+**Prérequis :** [XAMPP](https://www.apachefriends.org/) et un navigateur récent.
 
-- [XAMPP](https://www.apachefriends.org/) (Apache + MySQL + PHP)
-- Un navigateur web récent
+**1. Cloner le projet** dans le dossier `htdocs` de XAMPP
 
-### Étapes
+```bash
+cd C:/xampp/htdocs
+git clone https://github.com/<votre-utilisateur>/<nom-du-repo>.git
+```
 
-1. **Cloner le dépôt** dans le dossier `htdocs` de XAMPP :
-   ```bash
-   cd C:/xampp/htdocs
-   git clone https://github.com/<votre-utilisateur>/ocp-dashboard-builder.git
-   ```
+**2. Démarrer** Apache et MySQL depuis le panneau XAMPP
 
-2. **Démarrer Apache et MySQL** depuis le panneau de contrôle XAMPP.
+**3. Créer la base**
+- Ouvrir [`http://localhost/phpmyadmin`](http://localhost/phpmyadmin)
+- Créer la base `ocp_dashboard`
+- Importer le fichier `.sql` du projet
 
-3. **Créer la base de données** :
-   - Ouvrir [http://localhost/phpmyadmin](http://localhost/phpmyadmin)
-   - Créer une base nommée `ocp_dashboard`
-   - Importer le fichier SQL du projet (ex. `database/ocp_dashboard.sql`)
+**4. Configurer la connexion** dans le fichier de configuration PHP
 
-4. **Configurer la connexion** à la base dans le fichier de configuration PHP (ex. `config.php`) :
-   ```php
-   $host = "127.0.0.1";
-   $dbname = "ocp_dashboard";
-   $user = "root";
-   $password = "";
-   ```
+```php
+$host     = "127.0.0.1";
+$dbname   = "ocp_dashboard";
+$user     = "root";
+$password = "";
+```
 
-5. **Lancer l'application** :
-   [http://localhost/ocp-dashboard-builder](http://localhost/ocp-dashboard-builder)
+**5. Lancer l'application** 🎉
 
----
+```
+http://localhost/<nom-du-repo>
+```
+
+<br>
 
 ## 🖼️ Aperçu
 
-| Page | Description |
-|---|---|
-| **Accueil** | Vitrine du projet : présentation, indicateurs clés et 6 cartes de fonctionnalités |
-| **Connexion** | Formulaire « Espace dashboard » (e-mail + mot de passe) |
-| **Dashboard** | Cartes statistiques, palette de widgets et espace drag & drop |
-| **Profil** | Informations de l'utilisateur et mise à jour du téléphone |
+<!-- Ajoutez vos captures dans un dossier "screenshots/" puis retirez les commentaires -->
 
-<!-- Ajoutez vos captures d'écran ici, par exemple :
-![Page d'accueil](screenshots/index.png)
-![Connexion](screenshots/login.png)
-![Dashboard](screenshots/dashboard.png)
-![Profil](screenshots/profil.png)
--->
+| 🏠 Accueil | 🔐 Connexion |
+|:---:|:---:|
+| <!-- <img src="screenshots/index.png" width="100%"> --> *Vitrine du projet et fonctionnalités* | <!-- <img src="screenshots/login.png" width="100%"> --> *Formulaire « Espace dashboard »* |
+| **📊 Dashboard** | **👤 Profil** |
+| <!-- <img src="screenshots/dashboard.png" width="100%"> --> *Statistiques et espace drag & drop* | <!-- <img src="screenshots/profil.png" width="100%"> --> *Informations et téléphone* |
 
----
+<br>
 
-## 🔮 Améliorations possibles
+## 🔮 Évolutions possibles
 
-- Connexion à des données réelles de maintenance (API ou base OCP)
-- Nouveaux types de widgets (jauges, cartes, KPI personnalisés)
-- Thèmes et couleurs personnalisables
-- Partage de dashboards entre utilisateurs
-- Export des dashboards en PDF ou image
+- [ ] Connexion à des données réelles de maintenance (API)
+- [ ] Nouveaux widgets : jauges, KPI personnalisés
+- [ ] Thèmes et couleurs personnalisables
+- [ ] Partage de dashboards entre utilisateurs
+- [ ] Export en PDF ou image
 
----
+<br>
 
 ## 👨‍💻 Auteur
 
-**Oussama EL BAGARI**
-Étudiant en BTS **Développement Web Full Stack** — Centre de BTS Sidi Kacem, Lycée Technique Prince Moulay Abdellah
+<div align="center">
 
-Stage d'initiation (1 mois) chez **OCP Maintenance Solutions**, encadré par **M. LAMBARAA Abdellah**
-Année universitaire 2026/2027
+**Oussama EL BAGARI**
+
+🎓 BTS **Développement Web Full Stack**
+Centre de BTS Sidi Kacem · Lycée Technique Prince Moulay Abdellah
+
+🏢 Stage chez **OCP Maintenance Solutions**
+👨‍🏫 Encadré par **M. LAMBARAA Abdellah**
+
+<br>
+
+⭐ *Si ce projet vous plaît, n'hésitez pas à lui donner une étoile !*
+
+</div>
 
 ---
 
-## 📄 Licence
-
-Projet réalisé dans un cadre pédagogique. Tous droits réservés à l'auteur et à OCP Maintenance Solutions.
+<div align="center">
+<sub>Projet pédagogique réalisé en 2026/2027 · Tous droits réservés</sub>
+</div>
